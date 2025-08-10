@@ -1,0 +1,67 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    {% block extra_css %}{% endblock %}
+    
+</head>
+<body>
+    <div class="sidebar">
+        {% if user.is_authenticated %}
+            <div class="menu">
+                <button class="dropdown-btn">Cliente</button>
+                <div class="dropdown-content">
+                    <a href="{% url 'list_cliente_view' %}">Clientes</a>
+                    <a href="{% url 'cadastro_cliente_view' %}">Cadastrar Cliente</a>
+                </div>
+            </div>
+
+            <div class="menu">
+                <button class="dropdown-btn">Serviços</button>
+                <div class="dropdown-content">
+                    <a href="{% url 'listar_servicos_view' %}">Lista de Serviços</a>
+                    <a href="{% url 'criar_servicos_view' %}">Cadastrar Serviço</a>
+                </div>
+            </div>
+
+            <div class="menu">
+                <button class="dropdown-btn">Agendamentos</button>
+                <div class="dropdown-content">
+                    <a href="{% url 'listar_agendamentos_view' %}">Agendados</a>
+                    <a href="{% url 'criar_agendamentos_view' %}">Fazer agendamento</a>
+                </div>
+            </div>
+
+            <div class="menu">
+                <button class="dropdown-btn">Conta</button>
+                <div class="dropdown-content">
+                    <a href="{% url 'logout_view' %}">Sair</a>
+                </div>
+            </div>
+        {% endif %}
+
+    </div>
+
+    <main class="content">
+        <header class="header">
+            <p>Olá, {{ user.username }}</p>
+        </header>
+
+        <section class="page-content">
+            {% block content %}{% endblock %}
+        </section>
+
+        <footer class="footer">
+            <p>© Direitos reservados</p>
+        </footer>
+    </main>
+    <script src="{% static 'js/base.js' %}"></script>
+</body>
+</html>

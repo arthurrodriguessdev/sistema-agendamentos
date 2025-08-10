@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Listagem de Clientes{% endblock %}
+
+{% block extra_css %} <link rel="stylesheet" href="{% static 'css/clientes/clientes.css' %}">{% endblock %}
+
+{% block content %}
+
+<div class="clientes-container">
+    <div class="barra-clientes">
+        <h1>Clientes</h1>
+        <form action="{% url 'list_cliente_view' %}" method="GET" class="form-buscar">
+            <input type="text" name="search" placeholder="Buscar cliente..." class="buscar-cliente">
+            <button type="submit" class="botao-buscar">Buscar</button>  
+        </form>
+        
+    </div>
+
+    {% if clientes %}
+        <table class="clientes-table">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Contato</th>
+                    <th> </th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cliente in clientes %}
+                <tr>
+                    <td>{{ cliente.nome| title }}</td>
+                    <td>{{ cliente.telefone }}</td>
+                    <td>
+                        <a href="{% url 'edit_cliente_view' pk=cliente.id %}" title="Editar" class="btn btn-editar">
+                            <i class="fa-solid fa-pen"></i>
+                        </a>
+                        <a href="{% url 'delete_cliente_view' pk=cliente.pk %}" title="Excluir" class="btn btn-deletar" onclick="return confirm('Tem certeza que deseja deletar este cliente?')">
+                            <i class="fa-solid fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="aviso">Não há clientes cadastrados ainda.</p>
+    {% endif %}
+</div>
+{% endblock %}

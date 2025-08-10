@@ -1,0 +1,29 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página de login</title>
+    <link rel="stylesheet" href="{% static 'css/usuarios/login.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="left">
+            <h1>Bem-vindo de volta</h1>
+            <p>Organize seus agendamentos <span class="slogan-destaque">de forma simples.</span>  </p>
+        </div>
+        <div class="right">
+            <form action="{% url 'login_view' %}" method="POST">
+                {% csrf_token %}
+                <label class="username">Usuário:</label>
+                {{ form.username }}
+                <label class="password">Senha:</label>
+                {{ form.password }}
+                <input type="submit" value="Entrar">
+            </form>
+        </div>
+    </div>
+</body>
+</html>

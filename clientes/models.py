@@ -1,0 +1,9 @@
+from django.db import models
+
+class Cliente(models.Model):
+    nome = models.CharField('Nome', max_length=200, blank=False)
+    telefone = models.CharField('Telefone', max_length=20)
+    email = models.EmailField('E-mail', blank=True, null=True)
+
+    def __str__(self):
+        return self.nome

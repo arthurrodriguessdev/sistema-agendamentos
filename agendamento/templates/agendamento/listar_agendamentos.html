@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}Agendamentos{% endblock %}
+
+{% block extra_css %} <link rel="stylesheet" href="{% static 'css/clientes/clientes.css' %}">{% endblock %}
+
+{% block content %}
+
+<div class="clientes-container">
+    <div class="barra-clientes">
+        <h1>Agendamentos</h1>
+
+        
+    </div>
+
+    {% if agendamentos %}
+        <table class="clientes-table">
+            <thead>
+                <tr>
+                    <th>Cliente</th>
+                    <th>Serviço</th>
+                    <th>Data e hora</th>
+                    <th>Status</th>
+                    <th> </th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for agendamento in agendamentos %}
+                <tr>
+                    <td>{{ agendamento.cliente| title }}</td>
+                    <td>{{ agendamento.servico| capfirst }}</td>
+                    <td>{{ agendamento.data_hora }}</td>
+                    <td>{{ agendamento.status|capfirst }}</td>
+                    <td>
+                        <a href="" title="Editar" class="btn btn-editar">
+                            <i class="fa-solid fa-pen"></i>
+                        </a>
+                        <a href="" title="Excluir" class="btn btn-deletar" onclick="return confirm('Tem certeza que deseja deletar este serviço?')">
+                            <i class="fa-solid fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="aviso">Não há agendamentos cadastrados ainda.</p>
+    {% endif %}
+</div>
+{% endblock %}

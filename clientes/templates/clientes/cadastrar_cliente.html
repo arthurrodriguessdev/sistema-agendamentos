@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Listagem{% endblock %}
+
+{% block extra_css %} <link rel="stylesheet" href="{% static 'css/clientes/clientes.css' %}">{% endblock %}
+
+{% block content %}
+<div class="form-cadastro">
+    <div class="form">
+        <h1>Cadastro</h1>
+        <form action="{% url 'cadastro_cliente_view' %}" method="POST">
+            {%  csrf_token %}
+            {{ form.as_p }}
+            <div>
+                <input type="submit" value='Cadastrar cliente' class="cadastrar-botao">
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

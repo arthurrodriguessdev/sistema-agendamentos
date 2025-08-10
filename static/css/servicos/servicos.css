@@ -1,0 +1,65 @@
+.form-cadastro{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.form{
+    background-color: #fff;
+    padding: 60px;
+    border-radius: 20px;
+    margin-top: 40px;
+    width: 100vh;
+    max-width: 700px; 
+}
+
+.form input[type="text"],
+.form input[type="number"],
+.form input[type="password"],
+.form form select,
+.form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 5px;
+    height: 36px;
+    margin: 8px 0;
+    padding: 0 10px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+}
+
+.form input[type="text"]:focus,
+.form input[type="email"]:focus,
+.form input[type="password"]:focus,
+.form form select:focus,
+.form textarea:focus{
+    border-color: #1e90ff;
+    outline: none;
+}
+
+.form input[type="submit"],
+.cadastrar-botao {
+    width: 100%;
+    box-sizing: border-box;
+    height: 40px;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+
+
+.cadastrar-botao {
+    background: #1e90ff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    
+}
+
+.cadastrar-botao:hover {
+    background: #18323c;
+    font-weight: bold;
+}
