@@ -24,6 +24,7 @@ class ControleAgendamento(models.Model):
     qtd_agendamento = models.IntegerField()
     created_at = models.DateTimeField(auto_now_add=True)
 
+    #Ordenação por ordem de criação
     class Meta:
         ordering = ['-created_at']
 
