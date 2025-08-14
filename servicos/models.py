@@ -6,4 +6,4 @@ class Servico(models.Model):
     valor = models.DecimalField('Valor', max_digits=8, decimal_places=2)
 
     def __str__(self):
-        return self.nome
+        return self.nome[:1].upper() + self.nome[1:]

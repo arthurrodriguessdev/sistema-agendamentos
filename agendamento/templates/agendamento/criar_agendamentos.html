@@ -8,6 +8,11 @@
 
 {% block content %}
 
+{% if object.mensagem %}
+<div class="alert alert succes">
+    {{ object.mensagem }}
+</div>
+{% endif %}
 <div class="form-cadastro">
     <div class="form">
         <h1>Realizar agendamento</h1>

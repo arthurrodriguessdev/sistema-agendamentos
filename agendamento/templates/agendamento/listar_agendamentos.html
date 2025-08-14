@@ -37,7 +37,7 @@
                         <a href="" title="Editar" class="btn btn-editar">
                             <i class="fa-solid fa-pen"></i>
                         </a>
-                        <a href="" title="Excluir" class="btn btn-deletar" onclick="return confirm('Tem certeza que deseja deletar este serviço?')">
+                        <a href="{% url 'deletar_agendamentos_view' pk=agendamento.pk %}" title="Excluir" class="btn btn-deletar" onclick="return confirm('Tem certeza que deseja deletar este agendamento?')">
                             <i class="fa-solid fa-trash"></i>
                         </a>
                     </td>

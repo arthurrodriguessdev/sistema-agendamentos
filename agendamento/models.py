@@ -18,3 +18,12 @@ class Agendamento(models.Model):
 
     def __str__(self):
         return f'{self.cliente} - {self.servico} em {self.data_hora.strftime("%d/%m/%Y %H:%M")}'
+    
+
+class ControleAgendamento(models.Model):
+    qtd_agendamento = models.IntegerField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+

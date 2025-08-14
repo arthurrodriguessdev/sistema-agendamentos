@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Deletar{% endblock %}
+
+{% block content %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <p>Certeza que deseja deletar o agendamento de {{ object.cliente }}?</p>
+        <input type="submit" value="Confirmar">
+    </form>
+
+{% endblock %}

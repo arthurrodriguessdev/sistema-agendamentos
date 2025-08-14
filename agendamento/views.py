@@ -1,7 +1,8 @@
 from django.shortcuts import render
-from django.views.generic import ListView, CreateView
+from django.views.generic import ListView, CreateView, DeleteView
 from agendamento.models import Agendamento
 from agendamento.forms import CriarAgendamentoForm
+from django.urls import reverse_lazy
 
 
 class ListarAgendamentos(ListView):
@@ -13,5 +14,11 @@ class ListarAgendamentos(ListView):
 class CriarAgendamentosView(CreateView):
     model = Agendamento
     template_name = 'agendamento/criar_agendamentos.html'
-    success_url = 'listar_agendamentos_view'
+    success_url = reverse_lazy('listar_agendamentos_view')
     form_class = CriarAgendamentoForm
+
+
+class DeletarAgendamentosView(DeleteView):
+    model = Agendamento
+    template_name = 'agendamento/deletar_agendamentos.html'
+    success_url = reverse_lazy('listar_agendamentos_view')
