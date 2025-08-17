@@ -7,3 +7,13 @@ class Cliente(models.Model):
 
     def __str__(self):
         return self.nome
+    
+class ControleCliente(models.Model):
+    qtd_cliente = models.IntegerField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.qtd_cliente
+
+    class Meta:
+        ordering = ['-created_at']

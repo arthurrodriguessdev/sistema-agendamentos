@@ -16,6 +16,13 @@
     <div class="sidebar">
         {% if user.is_authenticated %}
             <div class="menu">
+                <button class="dropdown-btn">Início</button>
+                <div class="dropdown-content">
+                    <a href="{% url 'home_view' %}">Dashboard</a>
+                </div>
+            </div>
+
+            <div class="menu">
                 <button class="dropdown-btn">Cliente</button>
                 <div class="dropdown-content">
                     <a href="{% url 'list_cliente_view' %}">Clientes</a>

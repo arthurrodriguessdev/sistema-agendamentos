@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'servicos',
     'clientes',
     'usuarios',
+    'home',
 ]
 
 MIDDLEWARE = [

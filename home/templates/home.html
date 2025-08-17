@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block extra_css %} 
+<link rel="stylesheet" href="{% static 'css/home/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="dashboard-container">
+        <h2>Agendados:</h2>
+        <p>{{ agendamento.qtd_agendamento }}</p>
+    </div>
+
+    <div class="dashboard-container">
+        <h2>Clientes ativos:</h2>
+        <p>{{ cliente.qtd_cliente }}</p>
+    </div>
+    
+    {% if agendamento_hoje %}
+    <div class="dashboard-container">
+        <h2>Agendamentos do dia:</h2>
+            {% for ag in agendamento_hoje %}
+                <p>{{ ag.cliente }} - {{ ag.data_hora|date:'H:i' }}</p>
+            {% endfor %}
+    </div>
+    {% else %}
+        <div class="dashboard-container">
+            <h2>Para hoje:</h2>
+            <p>Não há agendamentos para hoje.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+
