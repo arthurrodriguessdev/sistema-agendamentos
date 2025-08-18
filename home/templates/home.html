@@ -9,17 +9,35 @@
 {% endblock %}
 
 {% block content %}
-<div class="dashboard">
-    <div class="dashboard-container">
-        <h2>Agendados:</h2>
-        <p>{{ agendamento.qtd_agendamento }}</p>
-    </div>
 
-    <div class="dashboard-container">
-        <h2>Clientes ativos:</h2>
-        <p>{{ cliente.qtd_cliente }}</p>
-    </div>
+<div class="dashboard">
+    {# AGENDAMENTOS #}
+    {% if agendamento %}
+        <div class="dashboard-container">
+            <h2>Agendados:</h2>
+            <p>{{ agendamento.qtd_agendamento }}</p>
+        </div>
+    {% else %}
+        <div class="dashboard-container">
+            <h2>Agendados:</h2>
+            <p>Não há agendamentos.</p>
+        </div>
+    {% endif %}
+
+    {# CLIENTES #}
+    {% if cliente %}
+        <div class="dashboard-container">
+            <h2>Clientes ativos:</h2>
+            <p>{{ cliente.qtd_cliente }}</p>
+        </div>
+    {% else %}
+        <div class="dashboard-container">
+            <h2>Clientes ativos:</h2>
+            <p>Não há clientes cadastrados.</p>
+        </div>
+    {% endif %}
     
+    {# AGENDAMENTOS HOJE #}
     {% if agendamento_hoje %}
     <div class="dashboard-container">
         <h2>Agendamentos do dia:</h2>
