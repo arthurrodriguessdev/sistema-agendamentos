@@ -1,5 +1,5 @@
 from django.urls import path
-from clientes.views import CriarCliente, ListarClientes, EditarCliente, DeletarCliente
+from clientes.views import CriarCliente,ListarClientes, EditarCliente, DeletarCliente
 
 urlpatterns = [
     path('cadastro', CriarCliente.as_view(), name='cadastro_cliente_view'),

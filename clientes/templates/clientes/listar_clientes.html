@@ -3,18 +3,20 @@
 
 {% block title %}Listagem de Clientes{% endblock %}
 
-{% block extra_css %} <link rel="stylesheet" href="{% static 'css/clientes/clientes.css' %}">{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/clientes/clientes.css' %}">
+<link rel="stylesheet" href="{% static 'css/pagination/pagination.css' %}">
+{% endblock %}
 
 {% block content %}
-
 <div class="clientes-container">
     <div class="barra-clientes">
         <h1>Clientes</h1>
         <form action="{% url 'list_cliente_view' %}" method="GET" class="form-buscar">
-            <input type="text" name="search" placeholder="Buscar cliente..." class="buscar-cliente">
+            <input type="text" name="search" placeholder="Buscar cliente..." class="buscar-cliente"
+                   value="{{ request.GET.search }}">
             <button type="submit" class="botao-buscar">Buscar</button>  
         </form>
-        
     </div>
 
     {% if clientes %}
@@ -29,13 +31,14 @@
             <tbody>
                 {% for cliente in clientes %}
                 <tr>
-                    <td>{{ cliente.nome| title }}</td>
+                    <td>{{ cliente.nome|title }}</td>
                     <td>{{ cliente.telefone }}</td>
                     <td>
                         <a href="{% url 'edit_cliente_view' pk=cliente.id %}" title="Editar" class="btn btn-editar">
                             <i class="fa-solid fa-pen"></i>
                         </a>
-                        <a href="{% url 'delete_cliente_view' pk=cliente.pk %}" title="Excluir" class="btn btn-deletar" onclick="return confirm('Tem certeza que deseja deletar este cliente?')">
+                        <a href="{% url 'delete_cliente_view' pk=cliente.pk %}" title="Excluir" class="btn btn-deletar" 
+                           onclick="return confirm('Tem certeza que deseja deletar este cliente?')">
                             <i class="fa-solid fa-trash"></i>
                         </a>
                     </td>
@@ -43,6 +46,23 @@
                 {% endfor %}
             </tbody>
         </table>
+        <div class="pagination">
+            <span class="step-links">
+                {% if page_obj.has_previous %}
+                    <a href="?page=1{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}">Voltar</a>
+                    <a href="?page={{ page_obj.previous_page_number }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}"></a>
+                {% endif %}
+
+                <span class="current">
+                    Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}.
+                </span>
+
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}">Próxima</a>
+                    <a href="?page={{ page_obj.paginator.num_pages }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}"></a>
+                {% endif %}
+            </span>
+        </div>
     {% else %}
         <p class="aviso">Não há clientes cadastrados ainda.</p>
     {% endif %}

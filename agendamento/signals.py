@@ -2,7 +2,6 @@ from django.db.models.signals import post_save, post_delete
 from django.dispatch import receiver
 from agendamento.models import Agendamento, ControleAgendamento
 
-
 def atualizar_agendamentos():
     qtd_agendamento = Agendamento.objects.all().count()
     ControleAgendamento.objects.update(qtd_agendamento=qtd_agendamento)

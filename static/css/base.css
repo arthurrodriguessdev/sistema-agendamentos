@@ -38,6 +38,10 @@ body {
     color: #1B59F8;
 }
 
+.dropdown-btn.active{
+    color: #131313;
+}
+
 
 .dropdown-content {
     display: none;

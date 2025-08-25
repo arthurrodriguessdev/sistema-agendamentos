@@ -3,7 +3,10 @@
 
 {% block title %}Lista de serviços{% endblock %}
 
-{% block extra_css %} <link rel="stylesheet" href="{% static 'css/clientes/clientes.css' %}">{% endblock %}
+{% block extra_css %} 
+<link rel="stylesheet" href="{% static 'css/clientes/clientes.css' %}">
+<link rel="stylesheet" href="{% static 'css/pagination/pagination.css' %}">
+{% endblock %}
 
 {% block content %}
 
@@ -45,6 +48,23 @@
                 {% endfor %}
             </tbody>
         </table>
+        <div class="pagination">
+            <span class="step-links">
+                {% if page_obj.has_previous %}
+                    <a href="?page=1{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}">Voltar</a>
+                    <a href="?page={{ page_obj.previous_page_number }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}"></a>
+                {% endif %}
+
+                <span class="current">
+                    Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}.
+                </span>
+
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}">Próxima</a>
+                    <a href="?page={{ page_obj.paginator.num_pages }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}"></a>
+                {% endif %}
+            </span>
+        </div>
     {% else %}
         <p class="aviso">Não há serviços cadastrados ainda.</p>
     {% endif %}

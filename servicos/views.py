@@ -10,7 +10,9 @@ class ListarServicoView(LoginRequiredMixin, ListView):
     model = Servico
     template_name = 'servicos/listar_servicos.html'
     context_object_name = 'servicos'
+    paginate_by = 5
 
+    #Filtragem de pesquisa
     def get_queryset(self):
         servicos = super().get_queryset().order_by('nome')
         search = self.request.GET.get('search')

@@ -11,6 +11,9 @@ document.addEventListener("DOMContentLoaded", function() {
             } else {
                 content.style.display = "block";
             }
+
+            dropdowns.forEach(b => b.classList.remove('active'));
+            this.classList.add('active')
         });
     });
 });
