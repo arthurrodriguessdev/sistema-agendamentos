@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'clientes',
     'usuarios',
     'home',
+    'django_select2',
 ]
 
 MIDDLEWARE = [

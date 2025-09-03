@@ -87,3 +87,40 @@ body {
     font-size: 14px;
     color: #888;
 }
+
+.select2-container .select2-selection {
+    border-radius: 8px;
+    border: 2px solid #1E90FF;
+    height: 42px;              
+    display: flex;
+    align-items: center;
+    font-size: 15px;
+}
+
+.select2-container .select2-dropdown {
+    border-radius: 8px;
+    border: 1px solid #1E90FF;
+}
+
+.select2-results__option {
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+.select2-results__option--highlighted {
+    background-color: #1E90FF !important;
+    color: white !important;
+}
+
+.select2-container--default .select2-selection--single {
+    border: none;
+    height: 100%;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    padding-left: 10px;   
+    padding-right: 30px;  
+    line-height: 42px;    
+}
+
+

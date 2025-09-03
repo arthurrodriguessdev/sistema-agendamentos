@@ -3,6 +3,7 @@ from django import forms
 from django_select2.forms import Select2Widget
 from clientes.models import Cliente
 from servicos.models import Servico
+from django.utils import timezone
 
 class CriarAgendamentoForm(forms.ModelForm):
 
@@ -12,9 +13,9 @@ class CriarAgendamentoForm(forms.ModelForm):
         widget=Select2Widget(
             attrs={
                 'class': 'form-control select2-widget',
+                'data-placeholder': 'Selecione o cliente'
             }
         ),
-        empty_label='testando'
     )
 
     servico = forms.ModelChoiceField(
@@ -23,9 +24,9 @@ class CriarAgendamentoForm(forms.ModelForm):
         widget=Select2Widget(
             attrs={
                 'class': 'form-control select2-widget',
+                'data-placeholder': 'Selecione o serviço'
             }
-        ), 
-        empty_label='testando2'
+        )
     )
 
     data_hora = forms.DateTimeField(
@@ -40,3 +41,11 @@ class CriarAgendamentoForm(forms.ModelForm):
     class Meta:
         model = Agendamento
         fields = ['cliente', 'servico', 'data_hora', 'status']
+
+    def clean_data_hora(self):
+        data_agendamento = self.cleaned_data.get('data_hora')
+        data_agora = timezone.now()
+
+        if data_agendamento < data_agora:
+            raise forms.ValidationError("Essa data já passou.")
+        return data_agendamento
