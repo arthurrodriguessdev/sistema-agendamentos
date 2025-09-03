@@ -8,4 +8,5 @@ urlpatterns = [
     path('servicos/', include('servicos.urls')),
     path('agendamentos/', include('agendamento.urls')),
     path('', include('home.urls')),
+    path("select2/", include("django_select2.urls")),
 ]

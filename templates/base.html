@@ -12,6 +12,16 @@
 
     {% block extra_css %}{% endblock %}
     
+<!--Scripts do Select2-->
+<script src="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/js/select2.min.js"></script>
+<script type="text/javascript">
+    $(document).ready(function() {
+        $('.select2-widget').select2({
+            minimumInputLength: 1
+        });
+    });
+</script>
+
 </head>
 <body>
     <div class="sidebar">
