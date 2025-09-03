@@ -19,7 +19,7 @@
         </form>
     </div>
 
-    {% if clientes %}
+    {% if page_obj %}
         <table class="clientes-table">
             <thead>
                 <tr>
@@ -29,7 +29,7 @@
                 </tr>
             </thead>
             <tbody>
-                {% for cliente in clientes %}
+                {% for cliente in page_obj %}
                 <tr>
                     <td>{{ cliente.nome|title }}</td>
                     <td>{{ cliente.telefone }}</td>
@@ -46,23 +46,8 @@
                 {% endfor %}
             </tbody>
         </table>
-        <div class="pagination">
-            <span class="step-links">
-                {% if page_obj.has_previous %}
-                    <a href="?page=1{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}">Voltar</a>
-                    <a href="?page={{ page_obj.previous_page_number }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}"></a>
-                {% endif %}
+        {{ html_paginacao|safe }}
 
-                <span class="current">
-                    Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}.
-                </span>
-
-                {% if page_obj.has_next %}
-                    <a href="?page={{ page_obj.next_page_number }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}">Próxima</a>
-                    <a href="?page={{ page_obj.paginator.num_pages }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}"></a>
-                {% endif %}
-            </span>
-        </div>
     {% else %}
         <p class="aviso">Não há clientes cadastrados ainda.</p>
     {% endif %}

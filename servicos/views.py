@@ -4,22 +4,51 @@ from servicos.models import Servico
 from django.views.generic import ListView, UpdateView, CreateView, DetailView, DeleteView
 from servicos.forms import CriarServicoForm
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.core.paginator import Paginator
 
 
-class ListarServicoView(LoginRequiredMixin, ListView):
-    model = Servico
-    template_name = 'servicos/listar_servicos.html'
-    context_object_name = 'servicos'
-    paginate_by = 5
+def listar_servicos(request):
+    servicos = Servico.objects.all().order_by('nome')
 
-    #Filtragem de pesquisa
-    def get_queryset(self):
-        servicos = super().get_queryset().order_by('nome')
-        search = self.request.GET.get('search')
+    page = Paginator(servicos, 10)
+    page_number = request.GET.get('page')
+    page_obj = page.get_page(page_number)
+
+    html_paginacao = ''
+
+    if servicos.count() > 10:
+        html_paginacao = '<nav aria-label="Page navigation"><ul class="pagination paginator justify-content-center">'
+
+        if page_obj.has_previous():
+            html_paginacao += f'<li class="page-item"><a class="page-link" href="?page={page_obj.previous_page_number()}">&laquo;</a></li>'
+        else:
+            html_paginacao += '<li class="page-item disabled"><span class="page-link">&laquo;</span></li>'
+
+        for num in page_obj.paginator.page_range:
+            if num == page_obj.number:
+                html_paginacao += f'<li class="page-item active"><span class="page-link" style="background-color: transparent; border: none; color: #243651;">{num}</span></li>'
+            else:
+                html_paginacao += f'<li class="page-item"><a class="page-link" href="?page={num} "style="color:#a6adb0; border:2px solid #95a5a6;">{num}</a></li>'
+
+        if page_obj.has_next():
+            html_paginacao += f'<li class="page-item"><a class="page-link" href="?page={page_obj.next_page_number()}">&raquo;</a></li>'
+        else:
+            html_paginacao += '<li class="page-item disabled"><span class="page-link">&raquo;</span></li>'
+
+        html_paginacao += '</ul></nav>'
+
+    if request.method == 'GET':
+        search = request.GET.get('search')
 
         if search:
-            servicos = Servico.objects.filter(nome__icontains=search)
-        return servicos
+            servicos = Servico.objects.all().filter(nome__icontains=search)
+
+    contexto = {
+        'html_paginacao': html_paginacao,
+        'page_obj': page_obj
+    }
+
+    return render(request, 'servicos/listar_servicos.html', contexto)
 
 
 class CriarServicoView(LoginRequiredMixin, CreateView):

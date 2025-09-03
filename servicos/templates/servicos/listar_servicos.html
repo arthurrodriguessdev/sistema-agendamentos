@@ -20,7 +20,7 @@
         
     </div>
 
-    {% if servicos %}
+    {% if page_obj %}
         <table class="clientes-table">
             <thead>
                 <tr>
@@ -31,7 +31,7 @@
                 </tr>
             </thead>
             <tbody>
-                {% for servico in servicos %}
+                {% for servico in page_obj %}
                 <tr>
                     <td>{{ servico.nome| capfirst }}</td>
                     <td>{{ servico.duracao }}m</td>
@@ -48,23 +48,7 @@
                 {% endfor %}
             </tbody>
         </table>
-        <div class="pagination">
-            <span class="step-links">
-                {% if page_obj.has_previous %}
-                    <a href="?page=1{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}">Voltar</a>
-                    <a href="?page={{ page_obj.previous_page_number }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}"></a>
-                {% endif %}
-
-                <span class="current">
-                    Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}.
-                </span>
-
-                {% if page_obj.has_next %}
-                    <a href="?page={{ page_obj.next_page_number }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}">Próxima</a>
-                    <a href="?page={{ page_obj.paginator.num_pages }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}"></a>
-                {% endif %}
-            </span>
-        </div>
+        {{ html_paginacao|safe }}
     {% else %}
         <p class="aviso">Não há serviços cadastrados ainda.</p>
     {% endif %}

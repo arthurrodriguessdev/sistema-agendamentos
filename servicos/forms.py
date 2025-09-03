@@ -5,6 +5,7 @@ class CriarServicoForm(forms.ModelForm):
     class Meta:
         model = Servico
         fields = '__all__'
+        required = True
         widgets = {
             'nome': forms.TextInput(attrs={
                 'class': 'form-control'
