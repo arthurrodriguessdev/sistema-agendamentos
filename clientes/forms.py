@@ -2,13 +2,19 @@ from django import forms
 from clientes.models import Cliente
 
 class CadastrarClienteForm(forms.ModelForm):
+    nome = forms.CharField(
+        required=True,
+        widget=forms.TextInput(
+            attrs={
+                'class': 'form-control'
+            }
+        )
+    )
+
     class Meta:
         model = Cliente
-        fields = '__all__'
+        fields = ('nome', 'telefone', 'email')
         widgets = {
-            'nome': forms.TextInput(attrs={
-                'class': 'form-control',
-            }),
             'telefone': forms.TextInput(attrs={
                 'class': 'form-control',
             }),
@@ -17,16 +23,13 @@ class CadastrarClienteForm(forms.ModelForm):
             })
         }
 
-    def clean_telefone(self):
+    def clean(self):
+        cleaned_data = super().clean()
         telefone = self.cleaned_data.get('telefone')
-
-        if Cliente.objects.filter(telefone=telefone).exists():
-            raise forms.ValidationError('Já existe um cliente cadastrado com esse número de telefone')
-        return telefone
-        
-    def clean_email(self):
         email = self.cleaned_data.get('email')
 
+        if Cliente.objects.filter(telefone=telefone).exists():
+            self.add_error('telefone', 'Já existe um cliente cadastrado com esse número de telefone')
+
         if Cliente.objects.filter(email=email).exists():
-            raise forms.ValidationError('Já existe um cliente com esse e-mail cadastrado')
-        return email
+            self.add_error('email', 'Já existe um cliente com esse e-mail cadastrado')

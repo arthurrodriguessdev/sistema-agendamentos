@@ -15,7 +15,7 @@
         
     </div>
 
-    {% if agendamentos %}
+    {% if page_obj %}
         <table class="clientes-table">
             <thead>
                 <tr>
@@ -27,7 +27,7 @@
                 </tr>
             </thead>
             <tbody>
-                {% for agendamento in agendamentos %}
+                {% for agendamento in page_obj %}
                 <tr>
                     <td>{{ agendamento.cliente| title }}</td>
                     <td>{{ agendamento.servico| capfirst }}</td>
@@ -49,4 +49,6 @@
         <p class="aviso">Não há agendamentos cadastrados ainda.</p>
     {% endif %}
 </div>
+{{ html_paginacao|safe }}
+
 {% endblock %}
