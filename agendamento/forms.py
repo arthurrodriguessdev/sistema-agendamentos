@@ -1,13 +1,51 @@
 from agendamento.models import Agendamento
 from django import forms
+from django_select2.forms import Select2Widget
+from clientes.models import Cliente
+from servicos.models import Servico
+from django.utils import timezone
 
 class CriarAgendamentoForm(forms.ModelForm):
+
+    cliente = forms.ModelChoiceField(
+        required=True,
+        queryset=Cliente.objects.all(),
+        widget=Select2Widget(
+            attrs={
+                'class': 'form-control select2-widget',
+                'data-placeholder': 'Selecione o cliente'
+            }
+        ),
+    )
+
+    servico = forms.ModelChoiceField(
+        required=True,
+        queryset=Servico.objects.all(),
+        widget=Select2Widget(
+            attrs={
+                'class': 'form-control select2-widget',
+                'data-placeholder': 'Selecione o serviço'
+            }
+        )
+    )
+
+    data_hora = forms.DateTimeField(
+        widget=forms.DateTimeInput(
+            attrs={
+                'type': 'datetime-local',
+                'class': 'form-control'
+            }
+        )
+    )
+
     class Meta:
         model = Agendamento
         fields = ['cliente', 'servico', 'data_hora', 'status']
-        widgets = {
-            'data_hora': forms.DateTimeInput(attrs={
-                'type': 'datetime-local',
-                'class': 'form-control'
-            })
-        }
+
+    def clean_data_hora(self):
+        data_agendamento = self.cleaned_data.get('data_hora')
+        data_agora = timezone.now()
+
+        if data_agendamento < data_agora:
+            raise forms.ValidationError("Essa data já passou.")
+        return data_agendamento

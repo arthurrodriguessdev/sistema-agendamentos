@@ -21,6 +21,5 @@ def home_view(request):
         'agendamento_hoje': agendamento_hoje,
         
     }
-    
 
     return render(request, 'home.html', controle)
