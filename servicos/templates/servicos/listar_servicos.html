@@ -37,7 +37,7 @@
                     <td>{{ servico.duracao }}m</td>
                     <td>R${{ servico.valor }}</td>
                     <td>
-                        <a href="" title="Editar" class="btn btn-editar">
+                        <a href="{% url 'editar_servicos_view' pk=servico.pk %}" title="Editar" class="btn btn-editar">
                             <i class="fa-solid fa-pen"></i>
                         </a>
                         <a href="{% url 'deletar_servicos_view' pk=servico.pk%}" title="Excluir" class="btn btn-deletar" onclick="return confirm('Tem certeza que deseja deletar este serviço?')">

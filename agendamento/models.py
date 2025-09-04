@@ -5,6 +5,7 @@ from servicos.models import Servico
     
 class Agendamento(models.Model):
     STATUS_CHOICES = [
+        ('null', '---------'),
         ('ativo', 'Ativo'),
         ('concluido', 'Concluído'),
         ('cancelado', 'Cancelado')

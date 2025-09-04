@@ -24,7 +24,6 @@ class CadastrarClienteForm(forms.ModelForm):
         }
 
     def clean(self):
-        cleaned_data = super().clean()
         telefone = self.cleaned_data.get('telefone')
         email = self.cleaned_data.get('email')
 
@@ -33,3 +32,11 @@ class CadastrarClienteForm(forms.ModelForm):
 
         if Cliente.objects.filter(email=email).exists():
             self.add_error('email', 'Já existe um cliente com esse e-mail cadastrado')
+
+    def save(self, commit=True):
+        cliente = super().save(commit=False)
+        cliente.nome = cliente.nome.title()
+
+        if commit:
+            cliente.save()
+        return cliente

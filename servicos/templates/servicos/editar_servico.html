@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Editar Serviço{% endblock %}
+
+{% block extra_css %} <link rel="stylesheet" href="{% static 'css/clientes/clientes.css' %}">{% endblock %}
+
+{% block content %}
+
+<div class="form-cadastro">
+    <div class="form">
+        <h1>{{ object.servico }}</h1>
+        <form method="POST">
+            {%  csrf_token %}
+            {{ form.as_p }}
+            <div>
+                <input type="submit" value='Salvar alterações' class="cadastrar-botao">
+            </div>
+        </form>
+    </div>
+</div>
+
+
+{% endblock %}
