@@ -1,12 +1,12 @@
 from django.shortcuts import render
 from django.contrib.auth.decorators import login_required
-from agendamento.models import ControleAgendamento, Agendamento
+from agendamento.models import Agendamento
 from clientes.models import ControleCliente
 from django.utils import timezone
 
 @login_required
 def home_view(request):
-    agendamento = ControleAgendamento.objects.order_by('-created_at').first()
+    agendamento = Agendamento.objects.count()
     cliente = ControleCliente.objects.order_by('-created_at').first()
     
     inicio_dia = timezone.now().replace(hour=0, minute=0, second=0, microsecond=0)
