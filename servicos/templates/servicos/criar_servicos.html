@@ -12,7 +12,23 @@
         <h1>Cadastro de serviço</h1>
         <form action="{% url 'criar_servicos_view' %}" method="POST">
             {%  csrf_token %}
-            {{ form.as_p }}
+
+            <div class="form-group" style="margin-bottom: 15px;">
+                <label for="{{ form.cliente.id_for_label }}">
+                    <span style="color:red; margin-right:5px;">*</span>{{ form.nome.label }}
+                </label>
+                {{ form.nome }}
+            </div>
+            <div class="form-group" style="margin-bottom: 15px;">
+                <label for="{{ form.cliente.id_for_label }}">
+                    <span style="color:red; margin-right:5px;">*</span>{{ form.duracao.label }}
+                </label>
+                {{ form.duracao }}
+            </div>
+
+            {{ form.valor.label }}
+            {{ form.valor }}
+
             <div>
                 <input type="submit" value='Cadastrar serviço' class="cadastrar-botao">
             </div>

@@ -135,6 +135,10 @@
     max-width: 700px; 
 }
 
+.form h1{
+    margin-bottom: 30px;
+}
+
 .form input[type="text"],
 .form input[type="email"],
 .form input[type="password"],

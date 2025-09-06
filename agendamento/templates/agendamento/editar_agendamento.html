@@ -3,7 +3,7 @@
 
 {% block title %}Editar Agendamentos{% endblock %}
 
-{% block extra_css %} <link rel="stylesheet" href="{% static 'css/clientes/clientes.css' %}">{% endblock %}
+{% block extra_css %} <link rel="stylesheet" href="{% static 'css/servicos/servicos.css' %}">{% endblock %}
 
 {% block content %}
 
@@ -12,7 +12,29 @@
         <h1>{{ object.servico }} - {{ object.data_hora|date:"d/m/y" }}</h1>
         <form method="POST">
             {%  csrf_token %}
-            {{ form.as_p }}
+
+            <div class="form-group" style="margin-bottom: 15px;">
+                <label for="{{ form.cliente.id_for_label }}">
+                    <span style="color:red; margin-right:5px;">*</span>{{ form.cliente.label }}
+                </label>
+                {{ form.cliente }}
+            </div>
+            
+            <div class="form-group" style="margin-bottom: 15px;">
+                <label for="{{ form.servico.id_for_label }}">
+                    <span style="color:red; margin-right:5px;">*</span>{{ form.servico.label }}
+                </label>
+                {{ form.servico }}
+            </div>
+
+            <label for="{{ form.status.id_for_label }}">
+                <span style="color: red; margin-right: 5px;">*</span>{{ form.data_hora.label }}
+            </label>
+            {{ form.data_hora }}
+
+            {{ form.status.label }}
+            {{ form.status }}
+
             <div>
                 <input type="submit" value='Salvar alterações' class="cadastrar-botao">
             </div>
