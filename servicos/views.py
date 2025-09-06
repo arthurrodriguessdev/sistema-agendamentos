@@ -63,3 +63,9 @@ class DeletarServicoView(LoginRequiredMixin, DeleteView):
     template_name = 'servicos/deletar_servicos.html'
     success_url = reverse_lazy('listar_servicos_view')
 
+class EditarServicoView(LoginRequiredMixin, UpdateView):
+    model=Servico
+    success_url=reverse_lazy('listar_servicos_view')
+    form_class=CriarServicoForm
+    template_name='servicos/editar_servico.html'
+

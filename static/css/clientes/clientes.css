@@ -181,3 +181,20 @@
     background: #18323c;
     font-weight: bold;
 }
+
+.botao-filtrar{
+    background: #1e90ff;
+    color: #fff;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    border: none;
+    padding: 5px;
+    width: 70px;
+}
+
+.botao-filtrar:hover{
+    background: #18323c;
+    color: #fff;
+    cursor: pointer;
+    
+}

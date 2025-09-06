@@ -12,7 +12,26 @@
     <div class="barra-clientes">
         <h1>Agendamentos</h1>
 
-        
+        <form method="get" class="filtro-form">
+            <i class="fa-solid fa-filter" id="filtro-icon" style="cursor:pointer;"></i>
+
+            <div id="filtro-opcoes" style="display:none; margin-left:10px;">
+                <select name="status" id="status">
+                    <option value="ativo" {% if status == "ativo" %}selected{% endif %}>Ativo</option>
+                    <option value="concluido" {% if status == "concluido" %}selected{% endif %}>Concluído</option>
+                    <option value="cancelado" {% if status == "cancelado" %}selected{% endif %}>Cancelado</option>
+                </select>
+                <button type="submit" class="botao-filtrar">Filtrar</button>
+            </div>
+        </form>
+
+        <script>
+            document.getElementById("filtro-icon").addEventListener("click", function() {
+                let filtroOpcoes = document.getElementById("filtro-opcoes");
+                filtroOpcoes.style.display = filtroOpcoes.style.display === "none" ? "inline-block" : "none";
+            });
+        </script>
+
     </div>
 
     {% if page_obj %}
@@ -34,7 +53,7 @@
                     <td>{{ agendamento.data_hora }}</td>
                     <td>{{ agendamento.status|capfirst }}</td>
                     <td>
-                        <a href="" title="Editar" class="btn btn-editar">
+                        <a href="{% url 'editar_agendamentos_view' pk=agendamento.pk %}" title="Editar" class="btn btn-editar">
                             <i class="fa-solid fa-pen"></i>
                         </a>
                         <a href="{% url 'deletar_agendamentos_view' pk=agendamento.pk %}" title="Excluir" class="btn btn-deletar" onclick="return confirm('Tem certeza que deseja deletar este agendamento?')">
