@@ -1,0 +1,289 @@
+.wrapper, 
+.content-wrapper, 
+.main-footer, 
+.main-header {
+    background-color: rgb(255, 255, 255) !important;
+}
+
+/* Opcional: ajustar a sidebar também */
+.main-sidebar {
+    background-color: #6d7077 !important;
+}
+
+.main-sidebar .nav-link {
+    color: #ffffff !important;
+    transition: all 0.3s ease;
+}
+
+.main-sidebar .nav-link.active {
+    background-color: #ffffff !important; /* destaque */
+    color: #1E90FF !important;
+}
+
+/* Cards principais */
+.card {
+    background-color: #ffffff !important;
+    border-radius: 12px !important;
+    box-shadow: 0 2px 6px rgba(197, 172, 172, 0.15) !important;
+}
+
+/* Card headers */
+.card-header {
+    background-color: #ffffff !important; /* destaque */
+    color: #ffffff !important;
+    font-weight: bold;
+}
+
+/* Info-boxes */
+.info-box {
+    background-color: #1E90FF !important;
+    color: #fff !important;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.info-box:hover {
+    transform: scale(1.03) !important;
+    transition: transform 0.3s ease-in-out;
+}
+
+.info-box .info-box-icon {
+    background-color: #ffffff !important;
+    color: #fff !important;
+}
+
+/* Botões padrão */
+.btn {
+    border-radius: 5px !important;
+    font-weight: bold;
+    padding: 5px;
+    outline: none;
+}
+
+
+/* Botões de adicionar */
+.btn-default {
+    background-color: #ffffff !important;
+    color: #1E90FF !important;
+    transition: all 0.3s ease !important;
+}
+
+.btn-default:hover {
+    background-color: #0dca7c !important;
+    color: #ffffff !important; /* se quiser mudar a cor do texto também */
+}
+
+/* Botões de editar/modificar */
+.btn-warning {
+    background-color: #fff !important;
+    color: #1E90FF !important;
+    transition: all 0.3s ease !important;
+}
+
+.btn-warning:hover {
+    background-color: #6d7077 !important;
+    color: #ffffff !important; /* se quiser mudar a cor do texto também */
+}
+
+.brand-link {
+    display: none !important;
+}
+
+.user-panel {
+    display: none !important;
+}
+
+.content-wrapper {
+    margin-left: 250px !important;  /* ajusta para a largura da sua sidebar */
+    padding: 25px;                  /* mantém espaço interno */
+}
+
+.content-wrapper h1 {
+    margin-left: 5px !important;  /* ajusta para a largura da sua sidebar */
+    padding: 10px; 
+    margin-bottom: 50px;  
+    font-size: 2.6rem;               /* mantém espaço interno */
+}
+
+.navbar .form-inline {
+    display: none !important;
+}
+
+/* ============================= */
+/* BODY E WRAPPER */
+
+/* ============================= */
+/* TÍTULO DO FORMULÁRIO */
+.content-header h1 {
+    margin-left: 20px !important;  /* distancia da sidebar */
+    margin-top: 20px !important;   /* distancia do topo */
+    font-size: 2rem !important;
+    color: #333;
+}
+
+
+/* ============================= */
+/* FORMULÁRIO */
+.form-control {
+    border: 1px solid #ccc !important;
+    border-radius: 6px !important;
+    padding: 6px 10px !important;
+    font-size: 1rem !important;
+}
+
+/* LINHAS DO FORMULÁRIO */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.submit-row input[name="_continue"] {
+    background-color: #ffffff !important;  
+    outline: solid 1px #6D7077;
+    color: #6D7077 !important;
+    border-radius: 3px;
+    padding: 10px 19px;
+    border: none;
+    margin-left: 10px; 
+    transition: all 0.3s ease;
+}
+
+.submit-row input[name="_continue"]:hover {
+    cursor: pointer;
+    background-color: #6D7077 !important;
+    outline: none !important;
+    color: #fff !important;
+    transform: scale(1.01);
+}
+
+.submit-row input[name="_addanother"] {
+    background-color: #ffffff !important;  
+    outline: solid 1px #6D7077;
+    color: #6D7077 !important;
+    border-radius: 3px;
+    padding: 10px 19px;
+    border: none;
+    margin-left: 10px; 
+    transition: all 0.3s ease;
+
+
+}
+
+.submit-row input[name="_addanother"]:hover {
+    cursor: pointer;
+    background-color: #6D7077 !important;
+    outline: none !important;
+    color: #fff !important;
+    transform: scale(1.01);
+}
+
+.submit-row input[name="_save"] {
+    background-color: #ffffff !important;  
+    outline: solid 1px #6D7077;
+    color: #6D7077 !important;
+    border-radius: 3px;
+    padding: 10px 19px;
+    border: none;
+    margin-left: 10px; 
+    transition: all 0.3s ease;
+}
+
+.submit-row input[name="_save"]:hover {
+    cursor: pointer;
+    background-color: #0dca7c !important;
+    outline: none !important;
+    color: #fff !important;
+    transform: scale(1.01);
+}
+
+.deletelink {
+    background-color: #ffffff !important;  
+    color: #6D7077 !important;
+    border: solid 1px #6D7077;
+    border-radius: 3px;
+    padding: 5px 15px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.deletelink:hover {
+    background-color: #d63e17 !important;
+    color: #fff !important;
+    transform: scale(1.01);
+}
+
+.submit-row, .submit-row + .deletelink {
+    display: inline-flex;
+    gap: 10px; /* espaço entre os botões */
+    align-items: center;   /* alinha verticalmente ao centro */
+    justify-content: flex-end; /* empurra para a direita */
+    width: 100%; /* garante que ocupe toda a linha */
+}
+
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    line-height: 1.8rem !important; /* altura igual ao campo */
+    padding-left: 1px !important;   /* ajusta a distância da borda esquerda */
+    margin-top: -7px; /* remove deslocamento vertical */
+}
+
+
+span.float-sm-right {
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: center;
+}
+
+span.float-sm-right a.btn.btn-primary.btn-sm.text-light {
+    background-color: #6D7077 !important;  
+    outline: solid 1px #6D7077;
+    border-radius: 3px;
+    padding: 10px 19px;
+    width: 210px;
+    border: none;
+    margin-left: 10px; 
+    margin-right: 175px; /* remove espaçamento extra */
+    transition: all 0.3s ease;
+}
+
+span.float-sm-right a.btn.btn-primary.btn-sm.text-light:hover {
+    cursor: pointer;
+    background-color: #1E90FF !important;
+    outline: none !important;
+    color: #fff !important;
+    transform: scale(1.01);
+}
+
+
+#changelist-search input[name=q] {
+    display: none !important;
+}
+
+#changelist-search {
+    display: none !important;
+}
+
+.nav-header {
+    display: none !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

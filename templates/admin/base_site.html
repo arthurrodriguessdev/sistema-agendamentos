@@ -1,0 +1,17 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrastyle %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'css/custom_admin.css' %}">
+{% endblock %}
+
+{% block title %}Administração do SAG{% endblock %}
+
+{% block content_header %}
+<h1>Administração do SAG</h1> 
+{% endblock %}
+
+
+
+
