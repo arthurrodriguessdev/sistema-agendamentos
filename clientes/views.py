@@ -69,6 +69,10 @@ class EditarCliente(LoginRequiredMixin, UpdateView):
     success_url = reverse_lazy('list_cliente_view')
     form_class = CadastrarClienteForm
 
+    def form_valid(self, form):
+        messages.success(self.request, 'Cliente alterado com sucesso.')
+        return super().form_valid(form)
+
 
 class DeletarCliente(LoginRequiredMixin, DeleteView):
     model = Cliente

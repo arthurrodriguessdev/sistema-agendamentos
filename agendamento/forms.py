@@ -45,6 +45,9 @@ class CriarAgendamentoForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
+        if self.instance.pk:
+            self.initial['data_hora'] = self.instance.data_hora.strftime("%Y-%m-%dT%H:%M")
+
         if self.instance.pk is None:
             self.fields['status'].choices = [('ativo', 'Ativo')]
         else:
@@ -70,7 +73,7 @@ class CriarAgendamentoForm(forms.ModelForm):
         cliente = cleaned_data.get('cliente')
         data_hora = cleaned_data.get('data_hora')
 
-        verificacao = Agendamento.objects.all().filter(cliente=cliente, data_hora=data_hora)
+        verificacao = Agendamento.objects.all().filter(cliente=cliente, data_hora=data_hora).exclude(pk=self.instance.pk).exists()
 
         if verificacao:
             self.add_error('data_hora', 'Já existe um agendamento nessa data.')

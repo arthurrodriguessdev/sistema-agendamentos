@@ -22,7 +22,7 @@ class CriarServicoForm(forms.ModelForm):
     def clean_nome(self):
         nome = self.cleaned_data.get('nome')
 
-        if Servico.objects.filter(nome__icontains=nome):
+        if Servico.objects.filter(nome__icontains=nome).exclude(pk=self.instance.pk).exists():
             self.add_error('nome', 'Já existe um serviço cadastrado com esse nome')
         return nome
 

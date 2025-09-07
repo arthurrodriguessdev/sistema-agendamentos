@@ -77,3 +77,7 @@ class EditarServicoView(LoginRequiredMixin, UpdateView):
     form_class=CriarServicoForm
     template_name='servicos/editar_servico.html'
 
+    def form_valid(self, form):
+        messages.success(self.request, 'Serviço alterado com sucesso.')
+        return super().form_valid(form)
+

@@ -78,4 +78,8 @@ class EditarAgendamentosView(LoginRequiredMixin, UpdateView):
     success_url = reverse_lazy('listar_agendamentos_view')
     form_class = CriarAgendamentoForm
 
+    def form_valid(self, form):
+        messages.success(self.request, 'Agendamento alterado com sucesso.')
+        return super().form_valid(form)
+
     

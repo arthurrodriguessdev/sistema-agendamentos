@@ -28,17 +28,18 @@ class CadastrarClienteForm(forms.ModelForm):
         telefone = cleaned_data.get('telefone')
         email = cleaned_data.get('email')
 
-        if telefone and Cliente.objects.filter(telefone=telefone).exists():
+        if telefone and Cliente.objects.filter(telefone=telefone).exclude(pk=self.instance.pk).exists():
             self.add_error('telefone', 'Já existe um cliente cadastrado com esse número de telefone.')
 
-        if email and Cliente.objects.filter(email=email).exists():
+        if email and Cliente.objects.filter(email=email).exclude(pk=self.instance.pk).exists():
             self.add_error('email', 'Já existe um cliente com esse e-mail cadastrado.')
 
-        if not email or email.strip() == "":
-            self.add_error('email', 'Adicione um e-mail válido.')
-        
-        if not telefone or telefone.strip() == "":
-            self.add_error('telefone', 'Adicione um número de telefone válido.')
+        if self.instance.pk is None:
+            if not email or email.strip() == "":
+                self.add_error('email', 'Adicione um e-mail válido.')
+            
+            if not telefone or telefone.strip() == "":
+                self.add_error('telefone', 'Adicione um número de telefone válido.')
 
         return cleaned_data
 
