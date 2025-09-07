@@ -1,0 +1,23 @@
+.dashboard{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 50px;
+    margin: 50px;
+}
+
+.dashboard-container{
+    background-color: #fff;
+    padding: 50px;
+    border-radius: 10px;
+    width: 350px;
+    text-align: center;
+    border: 2px solid #1e90ff;
+
+}
+
+.dashboard-container p{
+    color: rgb(255, 0, 0);
+}

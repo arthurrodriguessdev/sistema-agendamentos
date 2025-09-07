@@ -1,0 +1,22 @@
+.pagination{
+    padding: 12px;
+    text-align: center;
+    margin-top: 50px;
+}
+
+.current{
+    color: rgb(69, 69, 69);
+}
+
+.step-links a{
+    text-decoration: none;
+    color: #1E90FF;
+    transition: all 0.2s ease;
+}
+
+.step-links a:hover{
+    background-color: #1E90FF;
+    color: #fff;
+    border-radius: 5px;
+    padding: 7px;
+}

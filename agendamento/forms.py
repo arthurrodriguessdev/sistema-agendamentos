@@ -14,7 +14,7 @@ class CriarAgendamentoForm(forms.ModelForm):
             attrs={
                 'class': 'form-control select2-widget',
                 'data-placeholder': 'Selecione o cliente'
-            }
+            }, 
         ),
     )
 

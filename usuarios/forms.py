@@ -3,6 +3,7 @@ from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 
 class EditUserCreationForm(UserCreationForm):
     first_name = forms.CharField(
+        help_text='Informe o primeiro nome do usuário',
         label='Nome do usuário',
         required=True,
         widget=forms.TextInput(
