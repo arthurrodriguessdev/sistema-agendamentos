@@ -38,8 +38,24 @@
             </label>
             {{ form.data_hora }}
 
+            {% if form.data_hora.errors %}
+                <div class="text-danger">
+                    {% for erro in form.data_hora.errors %}
+                        {{ erro }}<br>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
             {{ form.status.label }}
             {{ form.status }}
+
+            {% if form.status.errors %}
+                <div class="text-danger">
+                    {% for erro in form.status.errors %}
+                    {{ erro }}<br>
+                    {% endfor %}
+                </div>
+            {% endif %}
             <div>
                 <input type="submit" value='Agendar' class="cadastrar-botao">
             </div>

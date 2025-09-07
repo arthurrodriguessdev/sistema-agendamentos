@@ -141,3 +141,22 @@ body {
     background-size: 16px;
 }
 
+.text-danger {
+    padding: 10px;
+    margin-bottom: 20px;
+    background-color: #f6222213;
+    font-size: 0.9rem;
+    margin-top: 3px;
+    border-radius: 3px;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    padding: 10px;
+    border-radius: 3px;
+    margin-top: 10px;
+}
+
+
+

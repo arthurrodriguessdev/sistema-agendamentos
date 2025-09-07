@@ -5,6 +5,7 @@ from agendamento.forms import CriarAgendamentoForm
 from django.urls import reverse_lazy
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.paginator import Paginator
+from django.contrib import messages
 
 
 def listar_agendamentos(request):
@@ -60,6 +61,10 @@ class CriarAgendamentosView(LoginRequiredMixin, CreateView):
     template_name = 'agendamento/criar_agendamentos.html'
     success_url = reverse_lazy('listar_agendamentos_view')
     form_class = CriarAgendamentoForm
+
+    def form_valid(self, form):
+        messages.success(self.request, 'Serviço cadastrado com sucesso.')
+        return super().form_valid(form)
 
 
 class DeletarAgendamentosView(LoginRequiredMixin, DeleteView):

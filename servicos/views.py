@@ -5,6 +5,7 @@ from django.views.generic import ListView, UpdateView, CreateView, DetailView, D
 from servicos.forms import CriarServicoForm
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.paginator import Paginator
+from django.contrib import messages
 
 
 def listar_servicos(request):
@@ -42,6 +43,9 @@ def listar_servicos(request):
 
         if search:
             servicos = Servico.objects.all().filter(nome__icontains=search)
+            page = Paginator(servicos, 10)
+            page_number = request.GET.get('page')
+            page_obj = page.get_page(page_number)
 
     contexto = {
         'html_paginacao': html_paginacao,
@@ -56,6 +60,10 @@ class CriarServicoView(LoginRequiredMixin, CreateView):
     template_name = 'servicos/criar_servicos.html'
     success_url = reverse_lazy('listar_servicos_view')
     form_class = CriarServicoForm
+
+    def form_valid(self, form):
+        messages.success(self.request, 'Serviço cadastrado com sucesso.')
+        return super().form_valid(form)
 
 
 class DeletarServicoView(LoginRequiredMixin, DeleteView):

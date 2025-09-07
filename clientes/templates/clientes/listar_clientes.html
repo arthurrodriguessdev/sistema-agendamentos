@@ -9,6 +9,15 @@
 {% endblock %}
 
 {% block content %}
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
 <div class="clientes-container">
     <div class="barra-clientes">
         <h1>Clientes</h1>

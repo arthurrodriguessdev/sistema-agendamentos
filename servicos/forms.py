@@ -22,8 +22,31 @@ class CriarServicoForm(forms.ModelForm):
     def clean_nome(self):
         nome = self.cleaned_data.get('nome')
 
-        if Servico.objects.filter(nome=nome):
-            raise forms.ValidationError('Já existe um serviço cadastrado com esse nome')
+        if Servico.objects.filter(nome__icontains=nome):
+            self.add_error('nome', 'Já existe um serviço cadastrado com esse nome')
         return nome
+
+    def clean_duracao(self):
+        duracao = self.cleaned_data.get('duracao')
+
+        if duracao <= 0:
+            self.add_error('duracao', 'A duração deve ser maior que zero.')
+        return duracao
+    
+    def clean_valor(self):
+        valor = self.cleaned_data.get('valor')
+
+        if valor <= 0:
+            self.add_error('valor', 'O valor precisa ser maior que R$0.0')
+        return valor
+    
+    def save(self, commit=True):
+        instance = super().save(commit=False)
+        instance.nome = instance.nome.capitalize()
+
+        if commit:
+            instance.full_clean()
+            instance.save()
+        return instance
 
     

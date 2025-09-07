@@ -46,7 +46,7 @@ class CriarAgendamentoForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
 
         if self.instance.pk is None:
-            self.fields['status'].choices = [('ativo', 'Ativo'), ('null', '---------')]
+            self.fields['status'].choices = [('ativo', 'Ativo')]
         else:
             self.fields['status'].choices = Agendamento.STATUS_CHOICES
             
@@ -55,12 +55,22 @@ class CriarAgendamentoForm(forms.ModelForm):
         data_agora = timezone.now()
 
         if data_agendamento < data_agora:
-            raise forms.ValidationError("Essa data já passou.")
+            self.add_error('data_hora', 'Insira uma data válida.')
         return data_agendamento
     
     def clean_status(self):
         status = self.cleaned_data.get('status')
         
-        if status == 'null':
-            raise forms.ValidationError('Selecione um status válido.')
+        if self.instance.pk is None and status != 'ativo':
+            self.add_error('status', 'Insira um status válido.')
         return status
+    
+    def clean(self):
+        cleaned_data = super().clean()
+        cliente = cleaned_data.get('cliente')
+        data_hora = cleaned_data.get('data_hora')
+
+        verificacao = Agendamento.objects.all().filter(cliente=cliente, data_hora=data_hora)
+
+        if verificacao:
+            self.add_error('data_hora', 'Já existe um agendamento nessa data.')
