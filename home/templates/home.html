@@ -51,6 +51,28 @@
             <p>Não há agendamentos para hoje.</p>
         </div>
     {% endif %}
+
+    {# RECEITA TOTAL VIA API #}
+    <div class="dashboard-container">
+        <h2>Receita total:</h2>
+        <p id="receita">Carregando...</p>
+    </div>
+    
+    <script>
+        async function carregarReceita() {
+            try {
+                const response = await fetch("/api/relatorio/");
+                const data = await response.json();
+
+                document.getElementById("receita").innerText = 
+                    "Receita total: R$ " + data.total_receita;
+            } catch (error) {
+                console.error("Erro ao carregar receita:", error);
+            }
+        }
+        carregarReceita();
+    </script>
+
 </div>
 {% endblock %}
 

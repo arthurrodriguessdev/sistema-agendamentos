@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     'usuarios',
     'home',
     'django_select2',
+    'relatorios',
 
 ]
 
